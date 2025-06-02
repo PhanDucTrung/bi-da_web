@@ -1,0 +1,85 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sp</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+ <div id="product-container" class="container">
+
+ </div>
+ <script  >
+    
+    document.addEventListener('DOMContentLoaded', function() {
+    const apiUrl = 'http://localhost:5062/api/SanPham/All'; 
+    const productContainer = document.getElementById('product-container');
+
+
+    fetch(apiUrl)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok ' + response.statusText);
+            }
+            console.log(response)
+            return response.json();
+        })
+     
+        .then(data => {
+            data.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.classList.add('product-card');
+
+                const imagePlaceholder = document.createElement('div');
+                imagePlaceholder.classList.add('image-placeholder');
+                const img = document.createElement('img');
+                //  img.src = product.pathImg;
+                 var path=  product.pathImg.slice(1);
+                 img.src = path;
+                imagePlaceholder.appendChild(img);
+
+                const number = document.createElement('div');
+                number.classList.add('number');
+                number.innerText = product.soLuongTon;
+                imagePlaceholder.appendChild(number);
+
+                const productName = document.createElement('div');
+                productName.classList.add('product-name');
+                productName.innerText = product.tenSanPham;
+
+                const productSubname = document.createElement('div');
+                productSubname.classList.add('product-subname');
+                productSubname.innerText = product.gia;
+
+                const addToCartButton = document.createElement('button');
+                addToCartButton.classList.add('add-to-cart');
+                addToCartButton.innerText = 'Thêm vào Rỏ Hàng';
+                    // Thêm thuộc tính data-id để lưu id sản phẩm
+                    addToCartButton.setAttribute('data-id', product.maSanPham);
+
+                    // Thêm sự kiện click để lấy ra id của sản phẩm
+                    addToCartButton.addEventListener('click', function() {
+                        const productId = this.getAttribute('data-id');
+                        console.log('Product ID:', productId);
+                        // Xử lý logic thêm vào giỏ hàng tại đây
+                    });
+
+                
+                productCard.appendChild(imagePlaceholder);
+                productCard.appendChild(productName);
+                productCard.appendChild(productSubname);
+                productCard.appendChild(addToCartButton);
+
+                productContainer.appendChild(productCard);
+                // main.appendChild(productContainer);
+            });
+           
+        })
+        .catch(error => console.error('Error fetching products:', error));
+});
+
+</script>
+               
+</body>
+</html>

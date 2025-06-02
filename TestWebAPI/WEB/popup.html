@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <button id="openUpdateFormBtn">Sửa sản phẩm</button> -->
+    <!-- The Update Product Popup -->
+
+    <div class="popup-content">
+       <div class="popup-header">
+        <h2 id="nameform">11111</h2>
+        <button type="button" id="addBtn">thêm loại bàn mới </button>
+       </div>
+     
+        <!-- Main Popup Content -->
+        <div class="popup-main"> 
+            <!-- Form Update Product -->
+            <form id="updateForm">
+                <!-- Mã Bàn và Tên Bàn -->
+                <div class="form-group">
+                    <label for="maBan">Mã Bàn:</label>
+                    <input type="text" id="maBan"  readonly>
+                </div>
+                <div class="form-group">
+                    <label for="tenBan">Tên Bàn:</label>
+                    <input type="text" id="tenBan">
+                </div>
+    
+                <!-- Loại Bàn -->
+                <div class="form-group">
+                    <label for="loaiBan">Loại Bàn:</label>
+                    <select id="loaiBan">
+                    </select>
+                </div>
+    
+                <!-- Giá Theo Giờ -->
+                <div class="form-group">
+                    <label for="giaTheoGio">Giá Theo Giờ:</label>
+                    <input type="number" id="giaTheoGio" >
+                    <p class="price-display"></p>
+                </div>
+            </form>     
+    
+            <!-- Image Section -->
+            <div class="form-img">
+                <!-- <label for="productImage">Hình Ảnh:</label> -->
+                <img src="" alt="Product Image" class="product-image" id="product-img">
+                <button type="button" id="changeImageBtn">Sửa ảnh Sản Phẩm</button>
+            </div>
+        </div>
+    
+        <!-- Bottom Section (Ghi Chú và Nút) -->
+        <div class="popup-bottom">
+            <!-- Ghi Chú -->
+            <div class="form-group">
+                <label for="ghiChu">Ghi Chú:</label>
+                <textarea id="ghiChu" rows="2"></textarea>
+            </div>
+    
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <button type="button" id="actionBtn">Update</button>
+                <button type="button" id="closePopupBtn">Thoát</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="function.js"></script>
+</body>
+</html>

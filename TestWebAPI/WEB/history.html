@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>lịch sử </title>
+</head>
+<body>
+    <div class="history-container">
+        <div class="history-header">
+            <label for="from-date">Từ ngày:</label>
+            <input type="date" id="from-date" />
+        
+            <label for="to-date">Đến ngày:</label>
+            <input type="date" id="to-date" />
+        
+            <label for="payment-method">Hình thức thanh toán:</label>
+            <select id="payment-method">
+                <option value="all">All</option>
+              
+            </select>
+        
+            <label for="employee-type">Loại nhân viên:</label>
+            <select id="employee-type">
+                <option value="all">All</option>
+                <!-- Các loại nhân viên khác -->
+            </select>
+        
+            <button class="export-btn">Xuất File Excel</button>
+        </div>
+        <div class="history-main">
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Chi Tiết</th>
+                        <th>Ngày lập HĐ</th>
+                        <th>Tên Bàn</th>
+                        <th>Số giờ chơi</th>
+                        <th>Tên Khách Hàng</th>
+                        <th>Người Thanh Toán</th>
+                        <th>Thành Tiền</th>
+                        <th>PT Thanh Toán</th>
+                    </tr>
+                </thead>
+       
+                    <tbody id="historyTable">
+                    </tbody>
+            
+               
+            </table>
+        </div>
+    </div>
+    <div id="updateProductPopup" class="popup-overlay">
+
+    <script src="function.js"></script>
+</body>
+</html>

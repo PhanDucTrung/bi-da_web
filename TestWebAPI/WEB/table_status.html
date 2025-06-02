@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="tinhtrangban">
+        <div class="tablecontainer"> 
+            <div class="tabletype">
+             <div class="select-group">
+                 <div>
+                     <label for="loai-ban">Loại bàn</label>
+                     <select id="loai-ban">
+                        
+                         <!-- Các tùy chọn sẽ được thêm từ API -->
+                     </select>
+                 </div>
+                 <div>
+                     <label for="tinh-trang-ban">Tình trạng bàn</label>
+                     <select id="tinh-trang-ban">
+                        
+                               <!-- Các tùy chọn sẽ được thêm từ API -->
+                     </select>
+                 </div>
+             </div>
+             <div class="buttons">
+                 <button class="btn" id="addtb" >Thêm bàn</button>
+                 <button class="btn"  id="addetai">Loại bàn</button>
+             </div>
+            </div> 
+            <div class="ngang" ></div>
+            <div id="tablecontent" class="contentban" ></div>
+         </div>
+      <div class="vien"></div> 
+         <div class="billcontainer"> 
+             <div class="billheader">
+                 <div class="idbill">
+                    <h4 class="id">ID BILL: <span id="bill-id">0</span></h4>
+                    <h3 class="ban"> <span id="table-id">0</span></h3>
+                 </div>
+                 <div class="time">
+                    <p>Giờ bắt đầu: <span id="start-time"></span></p>
+                    <p>Đã sử dụng: <span id="duration"></span> Giờ</p>
+                    <p>Thành tiền: <span id="total-amount"></span> VNĐ</p>
+                 </div>
+             </div> 
+             <div class="ngang" ></div>
+             <div class="billmain">
+             <div class="tablecontents">   <table>
+                <thead>
+                    <tr>
+                        <th>thao tác</th>
+                        <th>Tên Món</th>
+                        <th>Số lượng</th>
+                        <th>Thành Tiền</th>
+                    </tr>
+                </thead>
+                <tbody id="order-details">
+                  
+                </tbody>
+            </table></div>
+                <div class="addproduct" id="adds"> 
+                    <button class="stoptime" id="addtocart">thêm dv</button>
+                    <button class="stoptime" id="complete">hoàn tất</button>
+                </div>
+             </div>
+             <div class="ngang" ></div>
+             <div class="billfooter">
+
+                <div class="info">
+                <p>Hội Viên: <span>0</span> VNĐ</p>
+                    <p>Tổng cộng: <span id="total">0 </span> VNĐ</p>
+                </div>
+            
+                <div class="customer-info">
+                    <label for="customer-info">khách hàng:</label>
+                    <select id="customer-info">
+                       
+                    </select>
+                    <img src="img/edit_file_25px.png" alt="" id="edit">
+                </div>
+            
+                <div class="payment-info">
+                    <label for="payment-method">Thanh Toán :</label>
+                    <select id="payment-method">
+                        <option value="Tien-mat">Tiền Mặt</option>
+                    </select>
+                </div>
+            
+                <button class="stoptime" id="thanhtoan">Thanh Toán </button>
+             </div>
+          </div>
+    </div>
+    <div id="updateProductPopup" class="popup-overlay">
+    <script>
+   
+   </script>
+    <script   src="function.js" ></script>
+
+    <script >
+        //scrip thực hiện function và khai báo biến pulic
+       
+      
+    </script>
+
+</body>
+</html>

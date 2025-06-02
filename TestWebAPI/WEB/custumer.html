@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Khách Hàng</title>
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="cus-container">
+        <input type="text" id="search" placeholder="Search keyword Khách hàng">
+        <button id="addCustomerBtn">Thêm</button>
+        
+<div  class="custable">
+    <table>
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Họ tên</th>
+                <th>Số điện thoại</th>
+                <th>Email</th>
+                <th>Tích Lũy</th>
+                <th>Sửa</th>
+            </tr>
+        </thead>
+        <tbody  id="customerTable">
+            <!-- Các hàng dữ liệu khách hàng sẽ được thêm vào đây -->
+        </tbody>
+    </table>
+</div>
+       
+    </div>
+ 
+
+    <!-- Cửa sổ thêm khách hàng mới -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <h2>Khách Hàng Mới</h2>
+            <label for="customerName">Họ Tên:</label>
+            <input type="text" id="customerName" placeholder="Tên khách hàng">
+            <label for="customerPhone">Số Điện Thoại:</label>
+            <input type="text" id="customerPhone" placeholder="Số điện thoại">
+            <label for="customerEmail">Email:</label>
+            <input type="text" id="customerEmail" placeholder="Email">
+            <div class="modal-actions">
+                <button id="saveCustomerBtn">Add</button>
+                <button id="closeModalBtn">Thoát</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="function.js" >
+     
+    </script>
+</body>
+</html>

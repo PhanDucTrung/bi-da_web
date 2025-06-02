@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bi-a</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+ 
+        <div class="sidebar">
+            <h2>Billar Bar</h2>
+            <ul>
+                <li><a href="index.html" >Home</a></li>
+                <li><a href="index.html">Menu Dịch Vụ</a></li>
+                <li><a href="table_status.html">Tình Trạng Bàn</a></li>
+                <li><a href="history.html">Lịch Sử</a></li>
+                <li><a href="#">Khách hàng</a></li>
+                <li><a href="#">Tài Khoản</a></li>
+                <li><a href="#">Thống kê</a></li>
+                <li><a href="#">Kho</a></li>
+                <li><a href="#">Ngày Công</a></li>
+                <li><a href="#">Đăng xuất</a></li>
+            </ul>
+        </div>
+     
+        <div class="maincontainer"> 
+            <div class="header">
+                <p id="namefrom">...</p>
+                <p id="username">...</p>
+            </div>
+         <div id="maincontent"> 
+
+          <!-- <iframe id="test" width="100%" height="100%" scrolling="no"  title="Biểu mẫu liên hệ"></iframe>;  -->
+           
+         </div>
+        </div>   
+    
+        <script>
+               const ifram = document.getElementById('test');
+     document.addEventListener('DOMContentLoaded', function() {
+    // Lấy tất cả các thẻ <a> trong sidebar
+    const links = document.querySelectorAll('.sidebar a');
+    
+    // Duyệt qua tất cả các thẻ <a> và gắn sự kiện click
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+             e.preventDefault(); // Ngăn không cho load lại trang
+
+            const href = this.getAttribute('href'); // Lấy giá trị href của thẻ a 
+          
+            let iframe = document.getElementById('my-iframe');
+            if(!iframe){
+                const iframe = document.createElement('iframe');
+
+            // Thiết lập các thuộc tính cho iframe
+            iframe.src = href; // URL muốn nhúng
+            iframe.id = 'my-iframe';
+            iframe.width = "100%"; // Chiều rộng của iframe
+            iframe.height = "100%"; // Chiều cao của iframe
+            iframe.style.border = "none"; // Loại bỏ viền của iframe
+            iframe.scrolling="no";
+            document.getElementById('maincontent').appendChild(iframe);
+            }
+            else{
+                iframe.src=href;
+            }
+           
+         
+        });
+    });
+});
+
+        </script>
+</body>
+</html>
